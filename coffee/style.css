@@ -1,0 +1,154 @@
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e4e2dd;
+  --accent: #7a4a1e;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font);
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 16px; }
+h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; }
+
+a { color: inherit; }
+code {
+  font: 0.875em var(--mono);
+  background: #efede8;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Header */
+.hero { padding-top: 72px; padding-bottom: 40px; }
+.eyebrow { color: var(--muted); font-size: 0.875rem; margin: 0 0 8px; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; max-width: 34em; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+/* Sections */
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+
+/* Mobile-first: 1 багана */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 768px-ээс дээш: 2 багана */
+@media (min-width: 768px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  h1 { font-size: 3rem; }
+}
+
+/* Journey cards */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  background: #fff;
+}
+.card .num { color: var(--accent); font: 600 0.8rem var(--mono); }
+.card h3 { margin: 4px 0 6px; }
+.card p { margin: 0 0 12px; color: #3a3a3a; }
+.card pre {
+  margin: 0;
+  overflow-x: auto;
+  font: 0.8rem/1.5 var(--mono);
+  background: #f3f1ec;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+/* Bug */
+.bug dt { font-weight: 600; margin-top: 16px; }
+.bug dd { margin: 4px 0 0; color: #3a3a3a; }
+.bug ol { padding-left: 20px; margin: 4px 0 0; }
+.bug li { margin-bottom: 6px; }
+
+.steps { padding-left: 20px; margin: 0; }
+.steps li { margin-bottom: 8px; }
+
+/* Coffee */
+.total { font-size: 1.25rem; font-weight: 600; margin: 0 0 24px; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+
+.sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sizes button {
+  font: inherit;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fg);
+  cursor: pointer;
+  line-height: 1.3;
+}
+.sizes button small { color: var(--muted); }
+.sizes button[aria-pressed="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: #fff;
+}
+.sizes button[aria-pressed="true"] small { color: #ccc; }
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+label small { font-weight: 400; color: var(--muted); }
+
+input, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fg);
+}
+input[aria-invalid="true"] { border-color: #b3261e; }
+
+.primary {
+  margin-top: 16px;
+  width: 100%;
+  font: 600 1rem var(--font);
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.primary:hover { filter: brightness(1.1); }
+
+.status { min-height: 1.6em; margin: 12px 0 0; }
+.status.error { color: #b3261e; }
+
+.board { list-style: none; padding: 0; margin: 0; }
+.board li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.board .who { font-weight: 600; }
+.board .cups { color: var(--muted); font-size: 0.875rem; }
+.board .msg { margin: 4px 0 0; color: #3a3a3a; }
+.empty { color: var(--muted); margin: 0; }
+
+footer { padding: 32px 20px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
