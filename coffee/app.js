@@ -155,4 +155,15 @@ form.addEventListener("submit", (e) => {
 
 nameInput.addEventListener("input", () => nameInput.removeAttribute("aria-invalid"));
 
+const copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("acct").textContent);
+    copyBtn.textContent = "Хуулсан ✓";
+  } catch {
+    copyBtn.textContent = "Хуулж чадсангүй";
+  }
+  setTimeout(() => (copyBtn.textContent = "Хуулах"), 2000);
+});
+
 render();
